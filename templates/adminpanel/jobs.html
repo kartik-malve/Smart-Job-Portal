@@ -1,0 +1,5 @@
+{% extends "app_base.html" %}{% block title %}Jobs{% endblock %}{% block pagetitle %}Job moderation{% endblock %}
+{% block content %}<div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Title</th><th>Company</th><th>Status</th><th>Deadline</th><th></th></tr></thead><tbody>
+{% for j in page %}<tr><td><a href="{% url 'jobs:detail' j.id %}">{{ j.title }}</a></td><td>{{ j.company.name }}</td><td>{{ j.status|title }}</td><td>{{ j.deadline|date:"d M Y" }}</td><td class="text-end">
+<form class="d-inline" method="post" action="{% url 'adminpanel:job_action' j.id 'close' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-warning">Close</button></form>
+<form class="d-inline" method="post" action="{% url 'adminpanel:job_action' j.id 'delete' %}" onsubmit="return confirm('Delete job?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% endfor %}</tbody></table></div></div>{% include "partials/pagination.html" %}{% endblock %}

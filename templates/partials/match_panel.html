@@ -1,0 +1,8 @@
+<div class="d-flex align-items-center gap-3 mb-3">
+  <div class="score-ring" style="--p:{{ m.score|floatformat:0 }}"><span>{{ m.score|floatformat:0 }}%</span></div>
+  <div><div class="fw-bold">Compatibility score</div><div class="small text-muted">Text {{ m.components.text }}% &middot; Skills {{ m.components.skills }}% &middot; Experience {{ m.components.experience }}% &middot; Education {{ m.components.education }}%</div></div>
+</div>
+<p class="small">{{ m.explanation }}</p>
+<div class="mb-2"><strong class="small">Matching skills</strong><br>{% for s in m.matching %}<span class="skill-badge skill-ok">{{ s }}</span>{% empty %}<span class="text-muted small">None yet</span>{% endfor %}{% for s in m.matching_preferred %}<span class="skill-badge skill-ok">{{ s }} (preferred)</span>{% endfor %}</div>
+<div class="mb-2"><strong class="small">Missing skills</strong><br>{% for s in m.missing %}<span class="skill-badge skill-miss">{{ s }}</span>{% empty %}<span class="text-muted small">None &mdash; you cover all required skills</span>{% endfor %}</div>
+{% if m.learning %}<div><strong class="small">Recommended learning areas</strong><ul class="small mb-0">{% for l in m.learning|slice:":6" %}<li>{{ l }}</li>{% endfor %}</ul></div>{% endif %}

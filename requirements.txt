@@ -1,0 +1,13 @@
+Django>=5.0
+mongoengine>=0.28
+pymongo>=4.6
+scikit-learn>=1.4
+pandas>=2.0
+numpy>=1.26
+PyMuPDF>=1.24
+python-docx>=1.1
+Pillow>=10.0
+python-dotenv>=1.0
+whitenoise>=6.6
+gunicorn>=21.2
+mongomock>=4.1   # used only by the automated tests / offline demo mode

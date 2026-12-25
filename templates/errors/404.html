@@ -1,0 +1,2 @@
+{% extends "public_base.html" %}{% block title %}Page not found{% endblock %}
+{% block page %}<div class="container text-center py-5"><h1 class="display-3 fw-bold text-primary">404</h1><h3>Page not found</h3><p class="text-muted">The page you are looking for does not exist.</p><a class="btn btn-primary" href="{% url 'core:landing' %}">Back to home</a></div>{% endblock %}

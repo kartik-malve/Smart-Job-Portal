@@ -1,0 +1,17 @@
+{% extends "public_base.html" %}{% block title %}{{ job.title }}{% endblock %}
+{% block page %}<div class="container"><div class="row g-4"><div class="col-lg-8"><div class="card p-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2"><div><h2 class="mb-1">{{ job.title }}</h2><div class="text-muted">{{ job.company.name }} &middot; {{ job.location }} &middot; {{ job.get_work_mode_display }} &middot; {{ job.get_employment_type_display }}</div></div>
+    {% if current_user.role == 'candidate' %}<button class="btn {% if is_saved %}btn-warning{% else %}btn-outline-secondary{% endif %}" data-save-job data-url="{% url 'jobs:toggle_save' job.id %}">{% if is_saved %}&#9733; Saved{% else %}&#9734; Save{% endif %}</button>{% endif %}</div>
+  {% if not job.is_open %}<div class="alert alert-secondary mt-3">This job is closed or past its deadline and is not accepting applications.</div>{% endif %}
+  <hr><h5>Description</h5><p style="white-space:pre-line">{{ job.description }}</p>
+  {% if job.responsibilities %}<h5>Responsibilities</h5><p style="white-space:pre-line">{{ job.responsibilities }}</p>{% endif %}
+  <h5>Required skills</h5><div class="mb-3">{% for s in job.required_skills %}<span class="skill-badge">{{ s }}</span>{% endfor %}</div>
+  {% if job.preferred_skills %}<h5>Preferred skills</h5><div>{% for s in job.preferred_skills %}<span class="skill-badge">{{ s }}</span>{% endfor %}</div>{% endif %}
+</div></div>
+<div class="col-lg-4"><div class="card p-4 mb-3"><ul class="list-unstyled small mb-3">
+  <li><strong>Qualification:</strong> {{ job.qualification|default:"Not specified" }}</li><li><strong>Experience:</strong> {{ job.experience_min }}{% if job.experience_max %}&ndash;{{ job.experience_max }}{% else %}+{% endif %} years</li>
+  <li><strong>Salary:</strong> {% if job.salary_max %}&#8377;{{ job.salary_min }} &ndash; {{ job.salary_max }} / year{% else %}Not disclosed{% endif %}</li><li><strong>Vacancies:</strong> {{ job.vacancies }}</li><li><strong>Deadline:</strong> {{ job.deadline|date:"d M Y" }}</li></ul>
+  {% if current_user.role == 'candidate' %}{% if applied %}<div class="alert alert-success mb-0">Applied &mdash; <span class="status status-{{ applied.status }}">{{ applied.status_label }}</span></div>
+    {% elif job.is_open %}<a class="btn btn-primary w-100" href="{% url 'applications:apply' job.id %}">Apply now</a>{% endif %}
+  {% elif not current_user %}<a class="btn btn-primary w-100" href="{% url 'accounts:login' %}?next={{ request.path }}">Log in to apply</a>{% endif %}</div>
+  {% if match %}<div class="card p-4"><h6>Your match</h6>{% include "partials/match_panel.html" with m=match %}</div>{% endif %}</div></div></div>{% endblock %}

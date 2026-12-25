@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block body %}
+<nav class="navbar navbar-expand-lg topnav sticky-top"><div class="container">
+  <a class="navbar-brand" href="{% url 'core:landing' %}"><i class="bi bi-briefcase-fill text-primary"></i> JobNexa </a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nv" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="nv">
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" href="{% url 'jobs:list' %}">Browse Jobs</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'core:about' %}">About</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'core:contact' %}">Contact</a></li>
+    </ul>
+    {% if current_user %}
+      <a class="btn btn-primary btn-sm" href="{% url 'core:dashboard' %}">Dashboard</a>
+    {% else %}
+      <a class="btn btn-outline-primary btn-sm me-2" href="{% url 'accounts:login' %}">Log in</a>
+      <a class="btn btn-primary btn-sm" href="{% url 'accounts:register_role' 'candidate' %}">Sign up</a>
+    {% endif %}
+  </div></div></nav>
+<div class="container py-4">{% include "partials/messages.html" %}</div>
+{% block page %}{% endblock %}
+<footer class="site mt-5"><div class="container"><div class="row g-4">
+  <div class="col-md-5"><h5 class="text-white">JobFinder.com</h5><p class="small">An AI-assisted recruitment platform built with Django and MongoDB. MCA final-year project.</p></div>
+  <div class="col-md-3"><h6 class="text-white">Candidates</h6><div class="small d-grid gap-1"><a href="{% url 'jobs:list' %}">Find jobs</a><a href="{% url 'accounts:register_role' 'candidate' %}">Create profile</a></div></div>
+  <div class="col-md-4"><h6 class="text-white">Recruiters</h6><div class="small d-grid gap-1"><a href="{% url 'accounts:register_role' 'recruiter' %}">Post a job</a><a href="{% url 'accounts:admin_login' %}">Admin login</a></div></div>
+</div><hr class="border-secondary"><div class="small">&copy; Smart Job Portal. Demo accounts use fictional data only.</div></div></footer>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "app_base.html" %}{% block title %}Analytics{% endblock %}{% block pagetitle %}Recruitment analytics{% endblock %}
+{% block content %}<div class="row g-3 mb-3">
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="v h3 mb-0">{{ s.total_jobs }}</div><div class="small text-muted">Job postings</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="v h3 mb-0">{{ s.total_applications }}</div><div class="small text-muted">Applications</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="v h3 mb-0">{{ s.shortlisted }} / {{ s.rejected }}</div><div class="small text-muted">Shortlisted / Rejected</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="v h3 mb-0">{{ s.conversion_rate }}%</div><div class="small text-muted">Conversion (selected &divide; applications)</div></div></div></div>
+<div class="row g-3"><div class="col-lg-7"><div class="card p-3"><h6>Applications per job</h6><canvas id="perJob" height="140"></canvas></div></div><div class="col-lg-5"><div class="card p-3"><h6>Status breakdown</h6><canvas id="byStatus" height="200"></canvas></div></div></div>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script>fetch("{% url 'analytics:recruiter_api' %}").then(r=>r.json()).then(d=>{
+new Chart(document.getElementById('perJob'),{type:'bar',data:{labels:d.per_job.map(x=>x.title),datasets:[{label:'Applications',data:d.per_job.map(x=>x.count),backgroundColor:'#2563EB'}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{precision:0}}}}});
+new Chart(document.getElementById('byStatus'),{type:'doughnut',data:{labels:Object.keys(d.by_status),datasets:[{data:Object.values(d.by_status),backgroundColor:['#2563EB','#F59E0B','#16A34A','#8B5CF6','#0F172A','#DC2626','#94A3B8']}]}});});</script>{% endblock %}

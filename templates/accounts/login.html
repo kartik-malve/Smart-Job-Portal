@@ -1,0 +1,6 @@
+{% extends "public_base.html" %}{% block title %}Log in{% endblock %}
+{% block page %}<div class="container" style="max-width:460px"><div class="card p-4">
+<h3>{% if admin_only %}Administrator login{% else %}Welcome back{% endif %}</h3>
+<form method="post" novalidate class="mt-3">{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary w-100 mt-3">Log in</button></form>
+{% if not admin_only %}<div class="mt-3 small d-flex justify-content-between"><a href="{% url 'accounts:forgot' %}">Forgot password?</a><span>New? <a href="{% url 'accounts:register_role' 'candidate' %}">Candidate</a> / <a href="{% url 'accounts:register_role' 'recruiter' %}">Recruiter</a></span></div>{% endif %}
+</div></div>{% endblock %}

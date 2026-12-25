@@ -1,0 +1,2 @@
+{% extends "public_base.html" %}{% block title %}Contact{% endblock %}
+{% block page %}<div class="container" style="max-width:640px"><h1>Contact us</h1><div class="card p-4 mt-3"><form method="post" novalidate>{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary mt-3">Send message</button></form></div></div>{% endblock %}

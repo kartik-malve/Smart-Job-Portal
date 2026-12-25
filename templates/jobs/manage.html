@@ -1,0 +1,7 @@
+{% extends "app_base.html" %}{% block title %}My jobs{% endblock %}{% block pagetitle %}My job postings{% endblock %}
+{% block content %}<div class="d-flex justify-content-end mb-3"><a class="btn btn-primary" href="{% url 'jobs:create' %}">+ Post a job</a></div>
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Title</th><th>Status</th><th>Deadline</th><th>Applications</th><th></th></tr></thead><tbody>
+{% for j, n in rows %}<tr><td><a href="{% url 'jobs:detail' j.id %}">{{ j.title }}</a></td><td><span class="status">{{ j.status|title }}{% if not j.is_open and j.status == 'open' %} (expired){% endif %}</span></td><td>{{ j.deadline|date:"d M Y" }}</td><td><a href="{% url 'applications:manage' %}?job={{ j.id }}">{{ n }}</a></td>
+<td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'jobs:edit' j.id %}">Edit</a>
+<form class="d-inline" method="post" action="{% url 'jobs:delete' j.id %}" onsubmit="return confirm('Delete this job and its applications?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted p-4">No jobs yet.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

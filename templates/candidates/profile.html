@@ -1,0 +1,5 @@
+{% extends "app_base.html" %}{% block title %}My profile{% endblock %}{% block pagetitle %}My profile{% endblock %}
+{% block content %}<div class="card p-4"><div class="d-flex align-items-center gap-3 mb-3">
+{% if profile.photo %}<img src="{% url 'core:media' profile.photo %}" class="rounded-circle" width="64" height="64" style="object-fit:cover" alt="Profile photo">{% endif %}
+<div class="flex-grow-1"><h4 class="mb-1">{{ profile.full_name }}</h4><div class="progress" style="height:8px"><div class="progress-bar" style="width:{{ completion }}%"></div></div><small class="text-muted">{{ completion }}% complete</small></div></div>
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary mt-3">Save profile</button></form></div>{% endblock %}

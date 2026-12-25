@@ -1,0 +1,4 @@
+{% extends "app_base.html" %}{% block title %}Interviews{% endblock %}{% block pagetitle %}Interview management{% endblock %}
+{% block content %}<div class="card"><div class="table-responsive"><table class="table align-middle mb-0"><thead><tr><th>When</th><th>Candidate</th><th>Job</th><th>Type</th><th></th></tr></thead><tbody>
+{% for i in interviews %}<tr><td>{{ i.scheduled_at|date:"d M Y H:i" }}{% if i.scheduled_at < now %} <span class="status">Past</span>{% endif %}</td><td>{{ i.candidate.full_name }}</td><td>{{ i.application.job.title }}</td><td>{{ i.get_interview_type_display }}</td><td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'interviews:edit' i.id %}">Update</a></td></tr>
+{% empty %}<tr><td colspan="5" class="text-muted p-4">No interviews scheduled. Open an application to schedule one.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

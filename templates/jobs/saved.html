@@ -1,0 +1,2 @@
+{% extends "app_base.html" %}{% block title %}Saved jobs{% endblock %}{% block pagetitle %}Saved jobs{% endblock %}
+{% block content %}<div class="row g-3">{% for job in jobs %}<div class="col-md-6 col-xl-4">{% include "partials/job_card.html" %}</div>{% empty %}<p class="text-muted">You have not saved any jobs yet.</p>{% endfor %}</div>{% endblock %}

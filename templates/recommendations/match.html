@@ -1,0 +1,2 @@
+{% extends "app_base.html" %}{% block title %}Match{% endblock %}{% block pagetitle %}Match: {{ job.title }}{% endblock %}
+{% block content %}<div class="card p-4" style="max-width:760px">{% include "partials/match_panel.html" %}<a class="btn btn-primary mt-3 align-self-start" href="{% url 'jobs:detail' job.id %}">View job</a></div>{% endblock %}

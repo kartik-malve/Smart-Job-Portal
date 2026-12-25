@@ -1,0 +1,12 @@
+<div class="card card-hover h-100"><div class="card-body d-flex flex-column">
+  <div class="d-flex gap-3 mb-2">
+    {% if job.company.logo %}<img class="company-logo" src="{% url 'core:media' job.company.logo %}" alt="">{% else %}<div class="company-logo">{{ job.company.name|slice:":1" }}</div>{% endif %}
+    <div><a class="fw-bold text-decoration-none text-dark stretched-link-none" href="{% url 'jobs:detail' job.id %}">{{ job.title }}</a><div class="text-muted small">{{ job.company.name }}</div></div>
+  </div>
+  <div class="small text-muted mb-2"><i class="bi bi-geo-alt"></i> {{ job.location }} &middot; {{ job.get_work_mode_display }} &middot; {{ job.get_employment_type_display }}</div>
+  <div class="mb-2">{% for s in job.required_skills|slice:":5" %}<span class="skill-badge">{{ s }}</span>{% endfor %}</div>
+  <div class="mt-auto d-flex justify-content-between align-items-center small">
+    <span>{% if job.salary_max %}&#8377;{{ job.salary_min }}&ndash;{{ job.salary_max }} / yr{% else %}Salary not disclosed{% endif %}</span>
+    <span class="text-muted">Apply by {{ job.deadline|date:"d M" }}</span>
+  </div>
+</div></div>

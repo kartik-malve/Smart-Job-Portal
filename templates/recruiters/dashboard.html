@@ -1,0 +1,10 @@
+{% extends "app_base.html" %}{% block title %}Dashboard{% endblock %}{% block pagetitle %}Recruiter dashboard{% endblock %}
+{% block content %}
+{% if not rp.is_approved %}<div class="alert alert-warning">Your account is <strong>{{ rp.approval_status }}</strong>. An administrator must approve it before you can post jobs or search candidates.</div>{% endif %}
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="card p-3 metric"><div class="ico"><i class="bi bi-briefcase"></i></div><div><div class="v">{{ job_count }}</div><div class="l">Jobs posted</div></div></div></div>
+  <div class="col-md-4"><div class="card p-3 metric"><div class="ico"><i class="bi bi-inbox"></i></div><div><div class="v">{{ app_count }}</div><div class="l">Applications received</div></div></div></div>
+  <div class="col-md-4"><div class="card p-3 metric"><div class="ico"><i class="bi bi-check2-circle"></i></div><div><div class="v">{{ shortlisted }}</div><div class="l">Shortlisted</div></div></div></div>
+</div>
+<div class="card p-3"><div class="d-flex justify-content-between"><h5>Recent applications</h5><a href="{% url 'jobs:create' %}" class="btn btn-primary btn-sm">Post a job</a></div>
+<div class="table-responsive"><table class="table align-middle"><tbody>{% for a in recent %}<tr><td><a href="{% url 'applications:detail' a.id %}">{{ a.candidate.full_name }}</a></td><td>{{ a.job.title }}</td><td>{{ a.match_score|floatformat:0 }}% match</td><td><span class="status status-{{ a.status }}">{{ a.status_label }}</span></td></tr>{% empty %}<tr><td class="text-muted">No applications yet.</td></tr>{% endfor %}</tbody></table></div></div>{% endblock %}

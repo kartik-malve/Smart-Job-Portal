@@ -1,0 +1,5 @@
+{% extends "app_base.html" %}{% block title %}Recommended{% endblock %}{% block pagetitle %}Recommended for you{% endblock %}
+{% block content %}{% if not has_data %}<div class="alert alert-warning">Add skills or a career objective to your <a href="{% url 'candidates:profile' %}">profile</a> (or verify a resume) to get meaningful matches.</div>{% endif %}
+{% for job, m in page %}<div class="card p-3 mb-3"><div class="d-flex gap-3"><div class="score-ring" style="--p:{{ m.score|floatformat:0 }}"><span>{{ m.score|floatformat:0 }}%</span></div><div class="flex-grow-1"><a class="fw-bold text-decoration-none" href="{% url 'jobs:detail' job.id %}">{{ job.title }}</a><div class="small text-muted mb-1">{{ job.company.name }} &middot; {{ job.location }}</div><p class="small mb-2"><em>Why:</em> {{ m.explanation }}</p>
+{% for s in m.matching %}<span class="skill-badge skill-ok">{{ s }}</span>{% endfor %}{% for s in m.missing %}<span class="skill-badge skill-miss">{{ s }}</span>{% endfor %}</div></div></div>
+{% empty %}<p class="text-muted">No open jobs to recommend yet.</p>{% endfor %}{% include "partials/pagination.html" %}{% endblock %}

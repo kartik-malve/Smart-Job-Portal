@@ -1,0 +1,9 @@
+{% extends "app_base.html" %}{% block title %}{{ c.full_name }}{% endblock %}{% block pagetitle %}Candidate profile{% endblock %}
+{% block content %}<div class="card p-4"><h4>{{ c.full_name }}</h4><div class="text-muted small mb-3">{{ c.user.email }} &middot; {{ c.phone }} &middot; {{ c.location }}</div>
+<p>{{ c.objective }}</p>
+<h6>Skills</h6><div class="mb-3">{% for s in c.skills %}<span class="skill-badge">{{ s }}</span>{% endfor %}</div>
+<h6>Education</h6><ul>{% for e in c.education %}<li>{{ e.degree }} &mdash; {{ e.college }} {{ e.year }}</li>{% empty %}<li class="text-muted">Not provided</li>{% endfor %}</ul>
+<h6>Experience ({{ c.experience_years|floatformat:"-1" }} yrs)</h6><ul>{% for e in c.experience %}<li>{{ e.title }} at {{ e.company }} ({{ e.duration }}) {{ e.description }}</li>{% empty %}<li class="text-muted">Not provided</li>{% endfor %}</ul>
+<h6>Projects</h6><ul>{% for p in c.projects %}<li><strong>{{ p.name }}</strong> {{ p.description }}</li>{% empty %}<li class="text-muted">Not provided</li>{% endfor %}</ul>
+<h6>Verified resumes</h6>{% for r in resumes %}<div class="small">{{ r.original_name }} {% if applied %}<a href="{% url 'resumes:download' r.id %}">Download</a>{% else %}<span class="text-muted">(download available once the candidate applies to your job)</span>{% endif %}</div>{% empty %}<div class="text-muted small">None</div>{% endfor %}
+</div>{% endblock %}

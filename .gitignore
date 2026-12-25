@@ -1,0 +1,8 @@
+.env
+__pycache__/
+*.pyc
+media/resumes/*
+media/profiles/*
+media/companies/*
+staticfiles/
+.venv/

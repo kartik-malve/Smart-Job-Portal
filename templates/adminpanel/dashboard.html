@@ -1,0 +1,14 @@
+{% extends "app_base.html" %}{% block title %}Admin{% endblock %}{% block pagetitle %}Administrator dashboard{% endblock %}
+{% block content %}{% if s.pending_recruiters %}<div class="alert alert-warning">{{ s.pending_recruiters }} recruiter account(s) awaiting approval. <a href="{% url 'adminpanel:users' %}?role=recruiter">Review</a></div>{% endif %}
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="h3 mb-0">{{ s.candidates }}</div><div class="small text-muted">Candidates</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="h3 mb-0">{{ s.recruiters }}</div><div class="small text-muted">Recruiters</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="h3 mb-0">{{ s.companies }}</div><div class="small text-muted">Companies</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="h3 mb-0">{{ s.jobs }} <small class="text-success fs-6">{{ s.active_jobs }} active</small></div><div class="small text-muted">Jobs</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="h3 mb-0">{{ s.applications }}</div><div class="small text-muted">Applications</div></div></div>
+<div class="col-6 col-lg-3"><div class="card p-3"><div class="h3 mb-0">{{ s.shortlisted }}</div><div class="small text-muted">Shortlisted</div></div></div></div>
+<div class="row g-3 mb-3"><div class="col-lg-6"><div class="card p-3"><h6>User registrations (6 months)</h6><canvas id="reg" height="130"></canvas></div></div><div class="col-lg-6"><div class="card p-3"><h6>Job postings (6 months)</h6><canvas id="jobt" height="130"></canvas></div></div>
+<div class="col-lg-4"><div class="card p-3"><h6>Employment types</h6><canvas id="emp" height="200"></canvas></div></div><div class="col-lg-4"><div class="card p-3"><h6>Popular skills</h6><canvas id="sk" height="200"></canvas></div></div><div class="col-lg-4"><div class="card p-3"><h6>Applications by category</h6><canvas id="cat" height="200"></canvas></div></div></div>
+<div class="row g-3"><div class="col-lg-4"><div class="card p-3"><h6>Recent registrations</h6>{% for u in recent_users %}<div class="small border-top py-1">{{ u.email }} <span class="badge text-bg-light">{{ u.role }}</span></div>{% endfor %}</div></div>
+<div class="col-lg-4"><div class="card p-3"><h6>Recent job postings</h6>{% for j in recent_jobs %}<div class="small border-top py-1">{{ j.title }}</div>{% endfor %}</div></div>
+<div class="col-lg-4"><div class="card p-3"><h6>Recent applications</h6>{% for a in recent_apps %}<div class="small border-top py-1">{{ a.candidate.full_name }} &rarr; {{ a.job.title }}</div>{% endfor %}</div></div></div>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>{% include "adminpanel/charts.js.html" %}{% endblock %}

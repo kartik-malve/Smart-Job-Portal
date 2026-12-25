@@ -1,0 +1,2 @@
+{% extends "app_base.html" %}{% block title %}{{ title }}{% endblock %}{% block pagetitle %}{{ title }}{% endblock %}
+{% block content %}<div class="card p-4"><form method="post" novalidate>{% csrf_token %}{% include "partials/form.html" %}<button class="btn btn-primary mt-3">Save job</button> <a class="btn btn-light mt-3" href="{% url 'jobs:manage' %}">Cancel</a></form></div>{% endblock %}

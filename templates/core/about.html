@@ -1,0 +1,5 @@
+{% extends "public_base.html" %}{% block title %}About{% endblock %}
+{% block page %}<div class="container" style="max-width:820px"><h1>About SmartJob Portal</h1>
+<p class="text-muted">SmartJob Portal is an MCA final-year project that connects job seekers and recruiters. Django serves the application, MongoDB stores every record, and scikit-learn powers a local recommendation engine (no paid AI API).</p>
+<h5 class="mt-4">How the match score works</h5>
+<p class="text-muted">Score = 30% TF-IDF/cosine text similarity + 40% skill overlap + 15% experience + 15% education. Every component is computed from the candidate's profile and the job posting; nothing is random.</p></div>{% endblock %}

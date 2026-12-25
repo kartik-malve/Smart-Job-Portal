@@ -1,0 +1,2 @@
+{% extends "app_base.html" %}{% block title %}Companies{% endblock %}{% block pagetitle %}Companies{% endblock %}
+{% block content %}<div class="card"><div class="table-responsive"><table class="table mb-0"><thead><tr><th>Company</th><th>Industry</th><th>Location</th><th>Size</th><th>Created</th></tr></thead><tbody>{% for c in page %}<tr><td>{{ c.name }}</td><td>{{ c.industry }}</td><td>{{ c.location }}</td><td>{{ c.size }}</td><td>{{ c.created_at|date:"d M Y" }}</td></tr>{% endfor %}</tbody></table></div></div>{% include "partials/pagination.html" %}{% endblock %}

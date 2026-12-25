@@ -1,0 +1,33 @@
+{% extends "public_base.html" %}{% block title %}Find your next role{% endblock %}
+{% block page %}
+<section class="hero" style="margin-top:-1.5rem"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-7">
+    <h1 class="fw-bold">Hiring that reads the resume <br>so you don't have to guess.</h1>
+    <p class="lead opacity-75 mt-3">Every job on SmartJob is scored against your real skills, experience and education, so you see why a role fits before you apply.</p>
+    <form class="search-box mt-4 row g-2 mx-0" action="{% url 'jobs:list' %}" method="get">
+      <div class="col-md-5"><input class="form-control border-0" name="q" placeholder="Job title or keyword" aria-label="Job title"></div>
+      <div class="col-md-4"><input class="form-control border-0" name="location" placeholder="Location" aria-label="Location"></div>
+      <div class="col-md-3 d-grid"><button class="btn btn-primary">Search jobs</button></div>
+    </form>
+  </div>
+  <div class="col-lg-5"><div class="row g-3 text-white">
+    <div class="col-6 stat-box"><div class="n">{{ stats.jobs }}</div><div class="small opacity-75">Open jobs</div></div>
+    <div class="col-6 stat-box"><div class="n">{{ stats.companies }}</div><div class="small opacity-75">Companies</div></div>
+    <div class="col-6 stat-box"><div class="n">{{ stats.candidates }}</div><div class="small opacity-75">Candidates</div></div>
+    <div class="col-6 stat-box"><div class="n">{{ stats.applications }}</div><div class="small opacity-75">Applications</div></div>
+  </div></div></div></div></section>
+
+<section class="section"><div class="container"><div class="d-flex justify-content-between align-items-end mb-4"><h2 class="mb-0">Featured jobs</h2><a href="{% url 'jobs:list' %}">View all</a></div>
+  <div class="row g-3">{% for job in featured %}<div class="col-md-6 col-lg-4">{% include "partials/job_card.html" %}</div>{% empty %}<p class="text-muted">No open jobs yet. Run <code>python manage.py seed_demo</code> to load demo data.</p>{% endfor %}</div></div></section>
+
+<section class="section bg-white"><div class="container"><h2 class="mb-4">How it works</h2><div class="row g-4">
+  <div class="col-md-3"><i class="bi bi-person-plus fs-2 text-primary"></i><h5 class="mt-2">Build a profile</h5><p class="text-muted small">Add skills and experience, or upload a PDF/DOCX resume and verify what we extract.</p></div>
+  <div class="col-md-3"><i class="bi bi-stars fs-2 text-primary"></i><h5 class="mt-2">See your match</h5><p class="text-muted small">TF-IDF text similarity plus skill, experience and education matching gives a 0&ndash;100 score.</p></div>
+  <div class="col-md-3"><i class="bi bi-send fs-2 text-primary"></i><h5 class="mt-2">Apply and track</h5><p class="text-muted small">Follow each application from Applied to Selected with a full status history.</p></div>
+  <div class="col-md-3"><i class="bi bi-calendar-check fs-2 text-primary"></i><h5 class="mt-2">Interview</h5><p class="text-muted small">Get interview schedules by email and in-app notification.</p></div></div></div></section>
+
+<section class="section"><div class="container"><div class="row g-4">
+  <div class="col-md-6"><div class="card h-100 p-4"><h4>For candidates</h4><ul class="text-muted mb-3"><li>Personalised job recommendations with explanations</li><li>Missing-skill and learning suggestions</li><li>Resume analysis against any job</li><li>Bookmarks, tracking and interview reminders</li></ul><a class="btn btn-primary align-self-start" href="{% url 'accounts:register_role' 'candidate' %}">Join as candidate</a></div></div>
+  <div class="col-md-6"><div class="card h-100 p-4"><h4>For recruiters</h4><ul class="text-muted mb-3"><li>Post jobs and manage your company profile</li><li>Applicants ranked by real match score</li><li>Shortlist, note and schedule interviews</li><li>Recruitment analytics</li></ul><a class="btn btn-outline-primary align-self-start" href="{% url 'accounts:register_role' 'recruiter' %}">Join as recruiter</a></div></div>
+</div></div></section>
+{% endblock %}

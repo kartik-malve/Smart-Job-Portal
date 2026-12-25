@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="app">
+<aside class="sidebar" aria-label="Main navigation">
+  <a class="brand" href="{% url 'core:landing' %}"><i class="bi bi-briefcase-fill"></i> Smart<span>Job</span> Portal</a>
+  {% with r=request.resolver_match.view_name %}
+  {% if current_user.role == 'candidate' %}
+    <a class="nav-link {% if r == 'candidates:dashboard' %}active{% endif %}" href="{% url 'candidates:dashboard' %}"><span><i class="bi bi-speedometer2 me-2"></i>Dashboard</span></a>
+    <a class="nav-link {% if r == 'candidates:profile' %}active{% endif %}" href="{% url 'candidates:profile' %}"><span><i class="bi bi-person me-2"></i>My Profile</span></a>
+    <a class="nav-link {% if r == 'jobs:list' %}active{% endif %}" href="{% url 'jobs:list' %}"><span><i class="bi bi-search me-2"></i>Find Jobs</span></a>
+    <a class="nav-link {% if 'recommendations' in r %}active{% endif %}" href="{% url 'recommendations:recommended' %}"><span><i class="bi bi-stars me-2"></i>Recommended</span></a>
+    <a class="nav-link {% if r == 'jobs:saved' %}active{% endif %}" href="{% url 'jobs:saved' %}"><span><i class="bi bi-bookmark me-2"></i>Saved Jobs</span></a>
+    <a class="nav-link {% if r == 'applications:mine' %}active{% endif %}" href="{% url 'applications:mine' %}"><span><i class="bi bi-send me-2"></i>Applications</span></a>
+    <a class="nav-link {% if r == 'interviews:mine' %}active{% endif %}" href="{% url 'interviews:mine' %}"><span><i class="bi bi-calendar-event me-2"></i>Interviews</span></a>
+    <a class="nav-link {% if 'resumes' in r %}active{% endif %}" href="{% url 'resumes:list' %}"><span><i class="bi bi-file-earmark-text me-2"></i>Resumes</span></a>
+    <a class="nav-link" href="{% url 'resumes:analysis' %}"><span><i class="bi bi-clipboard-data me-2"></i>Resume Analysis</span></a>
+  {% elif current_user.role == 'recruiter' %}
+    <a class="nav-link {% if r == 'recruiters:dashboard' %}active{% endif %}" href="{% url 'recruiters:dashboard' %}"><span><i class="bi bi-speedometer2 me-2"></i>Dashboard</span></a>
+    <a class="nav-link {% if r == 'companies:edit' %}active{% endif %}" href="{% url 'companies:edit' %}"><span><i class="bi bi-building me-2"></i>Company</span></a>
+    <a class="nav-link {% if 'jobs:' in r %}active{% endif %}" href="{% url 'jobs:manage' %}"><span><i class="bi bi-briefcase me-2"></i>My Jobs</span></a>
+    <a class="nav-link {% if 'applications' in r %}active{% endif %}" href="{% url 'applications:manage' %}"><span><i class="bi bi-inbox me-2"></i>Applications</span></a>
+    <a class="nav-link {% if r == 'recruiters:candidates' %}active{% endif %}" href="{% url 'recruiters:candidates' %}"><span><i class="bi bi-people me-2"></i>Find Candidates</span></a>
+    <a class="nav-link {% if 'interviews' in r %}active{% endif %}" href="{% url 'interviews:manage' %}"><span><i class="bi bi-calendar-event me-2"></i>Interviews</span></a>
+    <a class="nav-link {% if 'analytics' in r %}active{% endif %}" href="{% url 'analytics:recruiter' %}"><span><i class="bi bi-bar-chart me-2"></i>Analytics</span></a>
+    <a class="nav-link {% if r == 'recruiters:profile' %}active{% endif %}" href="{% url 'recruiters:profile' %}"><span><i class="bi bi-person me-2"></i>My Profile</span></a>
+  {% else %}
+    <a class="nav-link {% if r == 'adminpanel:dashboard' %}active{% endif %}" href="{% url 'adminpanel:dashboard' %}"><span><i class="bi bi-speedometer2 me-2"></i>Dashboard</span></a>
+    <a class="nav-link {% if r == 'adminpanel:users' %}active{% endif %}" href="{% url 'adminpanel:users' %}"><span><i class="bi bi-people me-2"></i>Users</span></a>
+    <a class="nav-link {% if r == 'adminpanel:companies' %}active{% endif %}" href="{% url 'adminpanel:companies' %}"><span><i class="bi bi-building me-2"></i>Companies</span></a>
+    <a class="nav-link {% if r == 'adminpanel:jobs' %}active{% endif %}" href="{% url 'adminpanel:jobs' %}"><span><i class="bi bi-briefcase me-2"></i>Jobs</span></a>
+    <a class="nav-link {% if r == 'adminpanel:applications' %}active{% endif %}" href="{% url 'adminpanel:applications' %}"><span><i class="bi bi-inbox me-2"></i>Applications</span></a>
+    <a class="nav-link {% if r == 'adminpanel:reports' %}active{% endif %}" href="{% url 'adminpanel:reports' %}"><span><i class="bi bi-graph-up me-2"></i>Reports</span></a>
+  {% endif %}
+  <a class="nav-link {% if r == 'notifications:list' %}active{% endif %}" href="{% url 'notifications:list' %}"><span><i class="bi bi-bell me-2"></i>Notifications</span><span id="notif-count" data-url="{% url 'notifications:count' %}" class="badge bg-danger {% if not unread_count %}d-none{% endif %}">{{ unread_count }}</span></a>
+  {% endwith %}
+</aside>
+<div class="main">
+  <div class="topbar">
+    <button class="btn btn-light d-lg-none" data-toggle-sidebar aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+    <strong class="d-none d-lg-block">{% block pagetitle %}{% endblock %}</strong>
+    <div class="d-flex align-items-center gap-3 ms-auto">
+      <span class="small text-muted">{{ current_user.full_name|default:current_user.email }} <span class="badge text-bg-light">{{ current_user.role|title }}</span></span>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}<button class="btn btn-outline-secondary btn-sm">Logout</button></form>
+    </div>
+  </div>
+  <main class="content">{% include "partials/messages.html" %}{% block content %}{% endblock %}</main>
+</div></div>
+{% endblock %}
